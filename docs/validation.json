@@ -1,0 +1,22 @@
+{
+  "review_date": "2026-11-27",
+  "scope": "default branch files and imported notebook snapshots",
+  "method": "JSON format and Python AST parsing; standard one-line notebook magics excluded from AST",
+  "full_dataset_execution": false,
+  "files": [
+    {
+      "repo": "fourier",
+      "path": "Fourier_10seg_2325.ipynb",
+      "checked": 29,
+      "skipped": [],
+      "errors": []
+    },
+    {
+      "repo": "fourier",
+      "path": "Fourier_BTC.ipynb",
+      "checked": 108,
+      "skipped": [],
+      "errors": []
+    }
+  ]
+}

@@ -1,3 +1,13 @@
+# Fourier: estimación de volatilidad y evaluación temporal
+
+**Entrada:** [Fourier_10seg_2325.ipynb](Fourier_10seg_2325.ipynb). El archivo de GitHub coincide con la versión de Drive recuperada en la revisión de noviembre de 2026. La documentación detallada siguiente conserva metodología, datos y resultados históricos.
+
+El proyecto combina procesamiento con DuckDB/PyArrow, estimación Fourier, selección de ventanas y contrastes econométricos. [requirements.txt](requirements.txt) enumera paquetes para preparar el entorno; las celdas de instalación y las rutas del notebook siguen siendo la referencia.
+
+Las variantes ETH y SOL permanecen en sus ramas. Las cifras ya documentadas pertenecen a ejecuciones guardadas; esta actualización no vuelve a entrenar modelos ni genera métricas nuevas.
+
+---
+
 # Volatilidad de Bitcoin a 10 segundos con Fourier
 
 A partir de cierres de BTC a un segundo, el notebook construye barras de diez segundos y estudia tres preguntas. ¿Cuánta historia hace falta para representar el comportamiento del precio y de los retornos? ¿Cómo evoluciona la volatilidad dentro de una ventana? ¿Qué precisión tiene la última estimación disponible al anticipar la variación del siguiente intervalo?
@@ -118,3 +128,7 @@ La primera celda imprime `OUT`. Usa la carpeta `EDA_close_10s_resultados` bajo l
 | `fourier_spot_10s/n_<n>/lstm_h<h>/` | Modelo Keras, `entrenamiento.csv` y `metricas_test.csv` después del entrenamiento. |
 
 Si falla el **acceso a Drive**, comprobá qué cuenta está autenticada y si puede descargar el Parquet original. Si ya tenés una copia, definí `BTC_PARQUET_PATH` y volvé a ejecutar la primera celda. Si falla el **control temporal**, verificá tipo, unidad, zona y duplicados antes de repetir la preparación. Si aparece **`data10` ausente** tras reiniciar el kernel, repetí las dos primeras celdas de código. Si falta **`ventanas.parquet`** al preparar episodios, ejecutá Fourier para el mismo `n` y comprobá la ruta `OUT` de la sesión.
+
+## Verificación de esta publicación
+
+[Informe estático por archivo](docs/validation.json). Valida estructura y sintaxis; no sustituye la ejecución con datos ni la evaluación de los modelos.
